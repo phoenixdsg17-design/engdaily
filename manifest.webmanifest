@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "EngDaily – Học tiếng Anh mỗi ngày",
+  "short_name": "EngDaily",
+  "description": "Học tiếng Anh mỗi ngày từ A1 đến C1: từ vựng, ngữ pháp, nghe, nói, đọc, viết.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0d12",
+  "theme_color": "#0b0d12",
+  "lang": "vi",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

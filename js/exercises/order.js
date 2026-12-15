@@ -117,7 +117,7 @@
     title: 'Nghe đánh vần và gõ từ',
     render(ctx) {
       const ex = ctx.ex, word = ex.word;
-      const say = () => App.speech.speak(word.toUpperCase().split('').map((c) => c === ' ' ? '' : App.letterSay(c).replace(/\.$/, '')).filter(Boolean).join(', ') + '.', 0.75);
+      const say = () => App.speech.speak(word.toUpperCase().split('').map((c) => c === ' ' ? '' : App.letterSay(c)).filter(Boolean).join(' '), 0.75);
       const box = h('div', { class: 'audio-box' }, h('span', { class: 'speak-btn' }, h('span', { class: 'ico' }, '🔊')), App.wave(30));
       box.onclick = () => say();
       ctx.body.appendChild(box);

@@ -1,5 +1,5 @@
 /* Service worker: cho phép mở app khi không có mạng. Đổi VERSION khi cập nhật nội dung. */
-const VERSION = 'engdaily-v5';
+const VERSION = 'engdaily-v6';
 self.addEventListener('install', (e) => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== VERSION).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 // Ưu tiên mạng (để luôn thấy bài mới), không có mạng thì dùng bản đã lưu

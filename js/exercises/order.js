@@ -84,7 +84,13 @@
     U: ['diu', 'umbrella', '☂️'], V: ['vi', 'van', '🚐'], W: ['đắp-bồ-diu', 'water', '💧'], X: ['éch-x', 'box', '📦'], Y: ['oai', 'yes', '👍'],
     Z: ['zi', 'zoo', '🦁']
   };
-  App.letterSay = (L) => L.toUpperCase() + '.';
+  // Đọc tên chữ cái bằng cách viết tiếng Anh của tên chữ, để giọng đọc nào cũng phát âm đúng
+  // (đọc trơn chữ “H.” có máy đọc thành “ây”).
+  const LETTER_NAMES = {
+    A: 'A.', B: 'bee', C: 'see', D: 'dee', E: 'E.', F: 'eff', G: 'gee', H: 'aitch', I: 'eye', J: 'jay', K: 'kay', L: 'el', M: 'em',
+    N: 'en', O: 'oh', P: 'pee', Q: 'queue', R: 'are', S: 'ess', T: 'tee', U: 'you', V: 'vee', W: 'double you', X: 'ex', Y: 'why', Z: 'zee'
+  };
+  App.letterSay = (L) => LETTER_NAMES[L.toUpperCase()] || L;
 
   App.exercises.register('letters', {
     scored: false,
@@ -111,7 +117,7 @@
     title: 'Nghe đánh vần và gõ từ',
     render(ctx) {
       const ex = ctx.ex, word = ex.word;
-      const say = () => App.speech.speak(word.toUpperCase().split('').map((c) => c === ' ' ? ',' : c + '.').join(' '), 0.75);
+      const say = () => App.speech.speak(word.toUpperCase().split('').map((c) => c === ' ' ? '' : App.letterSay(c).replace(/\.$/, '')).filter(Boolean).join(', ') + '.', 0.75);
       const box = h('div', { class: 'audio-box' }, h('span', { class: 'speak-btn' }, h('span', { class: 'ico' }, '🔊')), App.wave(30));
       box.onclick = () => say();
       ctx.body.appendChild(box);

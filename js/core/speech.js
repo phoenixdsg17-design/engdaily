@@ -11,6 +11,7 @@
   if (synth) { loadVoices(); synth.onvoiceschanged = loadVoices; }
 
   function pickVoice() {
+    if (!voices.length) loadVoices(); // Android đôi khi nạp danh sách giọng muộn
     const want = App.store.get().settings.voice;
     if (want) { const v = voices.find((x) => x.voiceURI === want); if (v) return v; }
     return voices.find((v) => /en-US/i.test(v.lang) && /natural|online|google/i.test(v.name))

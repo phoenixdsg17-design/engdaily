@@ -5,7 +5,7 @@
   App.screens = App.screens || {};
 
   const LEVEL_INFO = {
-    A1: 'Cơ bản', A2: 'Sơ cấp', B1: 'Trung cấp', B2: 'Trung cao cấp', C1: 'Nâng cao'
+    F0: 'Nền tảng', A1: 'Cơ bản', A2: 'Sơ cấp', B1: 'Trung cấp', B2: 'Trung cao cấp', C1: 'Nâng cao'
   };
 
   function ring(value, max) {
@@ -103,8 +103,17 @@
       root.appendChild(h('button', { class: 'card continue-card', onclick: () => App.startLesson(nl) },
         h('span', { class: 'cc-icon' }, nl.icon || '📘'),
         h('span', { class: 'cc-text' }, h('small', null, st.lessons[nl.id] ? 'Ôn lại' :
-          (Object.keys(st.lessons).length && st.warmup !== App.localDate() ? 'Ôn bài cũ → bài tiếp theo · ' : 'Bài tiếp theo · ') + nl.level), h('b', null, nl.title)),
+          (Object.keys(st.lessons).length && st.warmup !== App.localDate() ? 'Ôn bài cũ → bài tiếp theo · ' : 'Bài tiếp theo · ') + (nl.level === 'F0' ? 'Nền tảng' : nl.level)), h('b', null, nl.title)),
         h('span', { class: 'cc-go' }, '▶')));
+    }
+
+    // ----- Gợi ý lộ trình Nền tảng cho người mất gốc -----
+    if (st.level !== 'F0' && !App.allLessons().some((l) => l.level === 'F0' && st.lessons[l.id])) {
+      root.appendChild(h('button', { class: 'card f0-card', onclick: () => { st.level = 'F0'; App.store.save(); App.refresh(); } },
+        h('span', { class: 'cc-icon' }, '🌱'),
+        h('span', { class: 'cc-text' }, h('b', null, 'Mất gốc? Bắt đầu từ Nền tảng'),
+          h('small', null, 'Chữ cái, phát âm và cách ghép câu đúng thứ tự chủ ngữ, động từ, tân ngữ.')),
+        h('span', { class: 'cc-go' }, '›')));
     }
 
     // ----- Chọn cấp độ -----
@@ -112,7 +121,7 @@
     root.appendChild(h('div', { class: 'level-tabs' }, levels.map((lv) => {
       const all = lv.units.flatMap((u) => u.lessons), done = all.filter((l) => st.lessons[l.id]).length;
       return h('button', { class: 'level-tab' + (lv.id === st.level ? ' active' : ''), onclick: () => { st.level = lv.id; App.store.save(); App.refresh(); } },
-        h('b', null, lv.id), h('small', null, LEVEL_INFO[lv.id] || lv.name || ''), h('i', { style: { width: (all.length ? done / all.length * 100 : 0) + '%' } }));
+        h('b', null, lv.tab || lv.id), h('small', null, LEVEL_INFO[lv.id] || lv.name || ''), h('i', { style: { width: (all.length ? done / all.length * 100 : 0) + '%' } }));
     })));
 
     // ----- Lộ trình -----

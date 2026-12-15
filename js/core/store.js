@@ -7,7 +7,7 @@
 
   const defaults = () => ({
     settings: { goal: 10, rate: 0.95, voice: '', sfx: true, showVi: true, name: '' },
-    level: 'A1',
+    level: 'F0',
     xp: 0,
     streak: { count: 0, best: 0, last: null },
     daily: {},          // { '2026-12-15': giây đã học }
@@ -28,6 +28,8 @@
       state = Object.assign(d, saved);
       state.settings = Object.assign(defaults().settings, saved.settings || {});
       state.streak = Object.assign(defaults().streak, saved.streak || {});
+      // Lộ trình Nền tảng mới: người chưa học bài nào thì bắt đầu từ đây
+      if (!state.f0seen) { state.f0seen = true; if (!Object.keys(state.lessons).length) state.level = 'F0'; }
     } catch (e) { state = defaults(); }
     checkStreak();
   }

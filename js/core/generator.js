@@ -103,6 +103,7 @@
 
   /** Sinh chuỗi bài tập cho một bài học */
   App.buildLesson = function (lesson) {
+    if (lesson.seq) return typeof lesson.seq === 'function' ? lesson.seq() : lesson.seq.slice();
     const ws = (lesson.words || []).map(W);
     const ss = (lesson.sentences || []).map(S);
     const seq = [];

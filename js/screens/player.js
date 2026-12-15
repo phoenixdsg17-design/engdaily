@@ -132,6 +132,7 @@
         if (combo >= 3 && good) feedback.prepend(h('div', { class: 'fb-combo' }, `🔥 ${combo} đáp án đúng liên tiếp!`));
         if (r.answer) feedback.appendChild(h('div', { class: 'fb-answer' }, good ? '' : 'Đáp án đúng: ', h('b', null, r.answer)));
         if (r.note) feedback.appendChild(h('div', { class: 'fb-note' }, r.note));
+        if (r.noteHtml) feedback.appendChild(h('div', { class: 'fb-note fb-rich' }, r.noteHtml));
         const explain = r.explain || ex.explain;
         if (explain) {
           feedback.appendChild(h('button', { class: 'btn explain', onclick: () => {

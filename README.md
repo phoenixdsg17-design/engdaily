@@ -118,3 +118,15 @@ Tiến độ học lưu riêng trên từng máy. Muốn chuyển tiến độ g
 3. Chờ 1–2 phút là điện thoại thấy bản mới (mở lại app).
 
 `run-phone.bat`: thử nhanh qua Wi-Fi cùng mạng với máy tính (không dùng được micro, không cài được lên màn hình chính).
+
+## Lộ trình Nền tảng (cho người mất gốc)
+
+File `js/content/foundation.js`, hiện ở tab **Gốc** và là lộ trình đầu tiên cho người mới:
+- **Chữ cái và phát âm:** bảng chữ cái có tiếng đọc, nghe chọn chữ, nghe đánh vần rồi gõ từ, nguyên âm ngắn / dài, âm khó (th, sh, âm cuối).
+- **Câu đơn, mở rộng câu, phủ định và câu hỏi:** mỗi bài có thẻ công thức tô màu theo thành phần câu, rồi bài ghép câu từ tiếng Việt. Khi sai, app chỉ ra phần nào đặt sai chỗ và nhắc quy tắc.
+
+Thêm câu ghép mới: mỗi câu viết theo dạng `VAI:cụm từ | VAI:cụm từ`, ví dụ:
+```js
+['S:Tôi | V:uống | O:cà phê', 'S:I | V:drink | O:coffee', { alt: ['cách viết đúng khác'] }]
+```
+Các vai: S chủ ngữ, V động từ, O tân ngữ, C bổ ngữ, D a/the/my, A tính từ, N danh từ, R trạng từ tần suất, M cách thức, P nơi chốn, T thời gian, X trợ động từ, Q từ để hỏi. Màu và lời nhắc của từng vai nằm trong `js/exercises/order.js`.

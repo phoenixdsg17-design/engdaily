@@ -20,7 +20,7 @@
     grammar: () => {
       // Bài ngữ pháp chưa học của cấp hiện tại (ưu tiên bài “Ngữ pháp trọng tâm”)
       const st = App.store.get();
-      const ls = App.allLessons().filter((l) => l.level === st.level && (l.tip || l.table));
+      const ls = App.allLessons().filter((l) => l.level === st.level && (l.tip || l.table || l.grammar));
       const l = ls.find((x) => x.id.startsWith('x-g-') && !st.lessons[x.id]) || ls.find((x) => !st.lessons[x.id]) || ls[0];
       if (l) App.startLesson(l); else App.go('practice');
     }, listening: () => App.play({ title: 'Luyện nghe', exercises: App.buildListening(8), onFinish: () => App.refresh() }),

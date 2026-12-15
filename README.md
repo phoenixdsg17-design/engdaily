@@ -96,3 +96,25 @@ Sau khi sửa, tăng số `?v=...` trong `index.html` (vd `?v=7` → `?v=8`) đ�
 - Đóng gói thành app Android (vd bằng Capacitor) để cài từ file APK.
 - Đồng bộ tiến độ giữa điện thoại và máy tính qua tài khoản.
 - Thêm bài học cho các đơn vị còn lại của lộ trình 46 đơn vị.
+
+## Dùng trên điện thoại (Android)
+
+App đã có trên mạng tại: **https://phoenixdsg17-design.github.io/engdaily/**
+
+1. Mở link trên bằng **Chrome** trên điện thoại.
+2. Bấm nút **⋮** (góc trên bên phải), chọn **Cài đặt ứng dụng** (hoặc **Thêm vào màn hình chính** → **Cài đặt**).
+3. Mở app EngDaily từ biểu tượng trên màn hình chính. Lần đầu dùng phần Nói, bấm **Cho phép** khi Chrome hỏi dùng micro.
+
+Tiến độ học lưu riêng trên từng máy. Muốn chuyển tiến độ giữa máy tính và điện thoại thì dùng **Cài đặt → Sao lưu / Khôi phục**.
+
+### Cập nhật bản trên mạng sau khi sửa app
+1. Sửa code hoặc nội dung, tăng số `?v=` trong `index.html` và số `VERSION` trong `sw.js`.
+2. Chạy trong thư mục app:
+   ```
+   git add -A
+   git commit -m "Cập nhật bài học"
+   git push
+   ```
+3. Chờ 1–2 phút là điện thoại thấy bản mới (mở lại app).
+
+`run-phone.bat`: thử nhanh qua Wi-Fi cùng mạng với máy tính (không dùng được micro, không cài được lên màn hình chính).
